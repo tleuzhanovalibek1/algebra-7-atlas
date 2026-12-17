@@ -291,32 +291,33 @@
 
     app.querySelector('#ex-form').onsubmit = (ev) => {
       ev.preventDefault();
-      let val, disp;
+      let ok, disp;
       if (!useManual) {
         const extracted = global.Interactive.extractAnswer(spec, run.ia);
         if (!extracted.ready) {
           app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">${extracted.msg}</div></div>`;
           return;
         }
-        val = extracted.value;
+        ok = global.Interactive.checkAnswer(q, spec, extracted);
         disp = extracted.display;
       } else if (q.type === 'pair') {
-        val = Array.from(app.querySelectorAll('.math-input')).map((el) => el.value.trim());
+        const val = Array.from(app.querySelectorAll('.math-input')).map((el) => el.value.trim());
         if (val.some((v) => !v)) {
           app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">Барлық өрістерді толтыр!</div></div>`;
           return;
         }
+        ok = global.Eval.checkAnswer(q, val);
         disp = val.join('; ');
       } else {
-        val = (app.querySelector('#ex-inp-0')?.value || '').trim();
+        const val = (app.querySelector('#ex-inp-0')?.value || '').trim();
         if (!val) {
           app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">Жауабыңды енгіз!</div></div>`;
           return;
         }
+        ok = global.Eval.checkAnswer(q, val);
         disp = `$${global.Interactive.exprToTex(val)}$`;
       }
 
-      const ok = global.Eval.checkAnswer(q, val);
       run.answers.push({ user: disp, ok });
       run.ia = {};
       run.manualMode = false;

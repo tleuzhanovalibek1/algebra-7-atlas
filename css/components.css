@@ -1137,3 +1137,321 @@ details.acc .acc-body {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+
+/* True / False Verdict Cards */
+.ia-tf-claim {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--surface-tint);
+  border: 1.5px solid color-mix(in srgb, var(--primary) 28%, var(--line));
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.ia-tf-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.ia-tf-val {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ia-tf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .ia-tf-grid { grid-template-columns: 1fr; }
+}
+
+.ia-tf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 800;
+  transition: transform 0.14s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.ia-tf-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.ia-tf-btn.is-true:hover:not(:disabled),
+.ia-tf-btn.is-true.selected {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.ia-tf-btn.is-true.selected .ia-tf-icon {
+  background: var(--good);
+  color: #fff;
+  border-color: var(--good);
+}
+
+.ia-tf-btn.is-false:hover:not(:disabled),
+.ia-tf-btn.is-false.selected {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.ia-tf-btn.is-false.selected .ia-tf-icon {
+  background: var(--warn);
+  color: #fff;
+  border-color: var(--warn);
+}
+
+.ia-tf-btn.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.ia-tf-btn.wrong {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* Interactive Number-Line Slider */
+.ia-slider-stage {
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+}
+
+.ia-slider-readout {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary);
+  padding: 8px 16px;
+  margin: 0 auto 14px;
+  max-width: 220px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 2px solid color-mix(in srgb, var(--primary) 35%, var(--line));
+}
+
+.ia-slider-track-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ia-step-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 3px 0 var(--line-strong);
+}
+
+.ia-step-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ia-slider-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.ia-range {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.ia-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Tactile LCD + Game Digit Pad (Zero OS Keyboard) */
+.ia-lcd {
+  min-height: 58px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ia-lcd.filled {
+  border-color: var(--primary);
+  background: var(--surface-tint);
+}
+
+.ia-lcd-unit {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.ia-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.ia-pad-key {
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--line-strong);
+  transition: transform 0.1s, border-color 0.14s, background 0.14s;
+}
+
+.ia-pad-key:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.ia-pad-key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.ia-pad-key.fn {
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.ia-pad-key.wide {
+  grid-column: span 2;
+}
+
+/* Power Base ^ Exponent Slot Builder */
+.ia-pow-stage {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.ia-pow-preview {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ia-pow-base {
+  min-width: 78px;
+  min-height: 62px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  border: 2px dashed var(--line-strong);
+  background: var(--surface);
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ia-pow-exp {
+  min-width: 48px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 11px;
+  border: 2px dashed var(--primary);
+  background: var(--surface);
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -10px;
+}
+
+.ia-pow-base.filled,
+.ia-pow-exp.filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ia-pow-base small,
+.ia-pow-exp small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ia-pow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.ia-pow-lbl {
+  min-width: 112px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.ia-bank-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

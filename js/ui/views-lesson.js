@@ -447,7 +447,7 @@
       ev.preventDefault();
       if (qState.locked) return;
 
-      let userVal;
+      let ok;
       if (!useManual) {
         const extracted = global.Interactive.extractAnswer(spec, qState.ia);
         if (!extracted.ready) {
@@ -455,24 +455,25 @@
           renderPractice(container, app, ch, lesson);
           return;
         }
-        userVal = extracted.value;
+        ok = global.Interactive.checkAnswer(q, spec, extracted);
       } else if (q.type === 'pair') {
-        userVal = Array.from(container.querySelectorAll('.math-input')).map((el) => el.value.trim());
+        const userVal = Array.from(container.querySelectorAll('.math-input')).map((el) => el.value.trim());
         if (userVal.some((v) => !v)) {
           qState.feedback = { ok: false, text: 'Барлық ұяшықтарды толтыр!' };
           renderPractice(container, app, ch, lesson);
           return;
         }
+        ok = global.Eval.checkAnswer(q, userVal);
       } else {
-        userVal = (container.querySelector('#q-inp-0')?.value || '').trim();
+        const userVal = (container.querySelector('#q-inp-0')?.value || '').trim();
         if (!userVal) {
           qState.feedback = { ok: false, text: 'Жауабыңды енгіз!' };
           renderPractice(container, app, ch, lesson);
           return;
         }
+        ok = global.Eval.checkAnswer(q, userVal);
       }
 
-      const ok = global.Eval.checkAnswer(q, userVal);
       if (ok) {
         const res = global.Store.markSolved(lesson.id, qState.qIdx, q.level);
         qState.locked = true;
