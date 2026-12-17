@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5640e0">
+  <meta name="description" content="7-сынып алгебрасының толық интерактивті, геймификацияланған офлайн оқулығы: 6 тарау, 31 сабақ, 961 деңгейлік есеп (әр сабақта 31 есеп), MathML формулалар, 6 STEM зертхана, 4 ойын және БЖБ/ТЖБ.">
+  <title>Алгебра 7 Атласы · Интерактивті оқулық</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%235640e0'/%3E%3Ctext x='7' y='29' font-size='24' font-weight='bold' font-family='Georgia,serif' fill='white'%3Ex%C2%B2%3C/text%3E%3C/svg%3E">
+
+  <!-- Modular Stylesheets (100% Offline, works via file:// and HTTP) -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/math.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/gamification.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Негізгі мазмұнға өту</a>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><b>Алгебра 7 Атласы</b> · 6 тарау · 31 сабақ · 961 деңгейлік есеп · 16 БЖБ/ТЖБ · 100% Офлайн</span>
+      <div class="footer-links">
+        <button type="button" id="btn-sources">7 оқулық дереккөзі</button>
+        <a href="#glossary">Формула анықтамалығы</a>
+        <a href="#profile">Жетістіктерім</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Smart Search Modal (Ctrl+K) -->
+  <dialog id="search-dialog" class="modal" aria-label="Жылдам іздеу">
+    <div class="search-input-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5"/>
+      </svg>
+      <input id="search-input" type="search" placeholder="Тақырып, формула, термин немесе БЖБ ізде..." autocomplete="off">
+      <button type="button" class="icon-btn" id="btn-close-search" aria-label="Жабу">✕</button>
+    </div>
+    <div class="modal-body" id="search-hits"></div>
+  </dialog>
+
+  <!-- Sources Info Modal -->
+  <dialog id="info-dialog" class="modal" aria-label="Оқулық дереккөздері">
+    <div class="modal-head">
+      <h2>Пайдаланылған 7 оқулық</h2>
+      <button type="button" class="icon-btn" id="btn-close-info" aria-label="Жабу">✕</button>
+    </div>
+    <div class="modal-body" id="info-dialog-body"></div>
+  </dialog>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:Arial,sans-serif">
+      Интерактивті оқулықты ашу үшін браузерде JavaScript қызметін қосыңыз.
+    </div>
+  </noscript>
+
+  <!-- 1. Core Engine -->
+  <script src="js/core/math.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/evaluator.js"></script>
+
+  <!-- 2. Grade 7 Curriculum Data (All 6 Chapters + Exams + Trilingual Glossary) -->
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/ch1-powers.js"></script>
+  <script src="js/data/ch2-polynomials.js"></script>
+  <script src="js/data/ch3-functions.js"></script>
+  <script src="js/data/ch4-statistics.js"></script>
+  <script src="js/data/ch5-formulas.js"></script>
+  <script src="js/data/ch6-rational.js"></script>
+  <!-- 2b. Expanded Exercise Banks (+22 curated A/B/C tasks per lesson -> 31 per lesson, 961 total) -->
+  <script src="js/data/ex-ch1.js"></script>
+  <script src="js/data/ex-ch2.js"></script>
+  <script src="js/data/ex-ch3.js"></script>
+  <script src="js/data/ex-ch4.js"></script>
+  <script src="js/data/ex-ch5.js"></script>
+  <script src="js/data/ex-ch6.js"></script>
+  <script src="js/data/exams.js"></script>
+
+  <!-- 3. Interactive Visual Labs (6 Labs) -->
+  <script src="js/labs/lab-powers.js"></script>
+  <script src="js/labs/lab-polynomials.js"></script>
+  <script src="js/labs/lab-functions.js"></script>
+  <script src="js/labs/lab-statistics.js"></script>
+  <script src="js/labs/lab-formulas.js"></script>
+  <script src="js/labs/lab-rational.js"></script>
+
+  <!-- 4. Gamified Mini-Games (4 Games) -->
+  <script src="js/games/game-match.js"></script>
+  <script src="js/games/game-sprint.js"></script>
+  <script src="js/games/game-target.js"></script>
+  <script src="js/games/game-builder.js"></script>
+  <script src="js/games/game-engine.js"></script>
+
+  <!-- 5. UI Views & Router -->
+  <script src="js/ui/views-home.js"></script>
+  <script src="js/ui/views-lesson.js"></script>
+  <script src="js/ui/views-exams.js"></script>
+  <script src="js/ui/views-profile.js"></script>
+  <script src="js/ui/views-glossary.js"></script>
+  <script src="js/ui/search.js"></script>
+  <script src="js/ui/app.js"></script>
+</body>
+</html>

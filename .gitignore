@@ -1,0 +1,4 @@
+# Single-file offline bundle is generated locally via build-offline.ps1
+Algebra_7_Atlas_SingleFile.html
+.DS_Store
+Thumbs.db

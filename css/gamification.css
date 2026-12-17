@@ -1,0 +1,1120 @@
+/* ==========================================================================
+   Algebra 7 Atlas — Gamification, Labs, Interactive Charts & Games
+   ========================================================================== */
+
+/* Stars */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--line-strong);
+}
+
+.stars .lit {
+  color: var(--gold);
+}
+
+/* XP Toast & Confetti */
+.xp-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #271e68, #5138d9);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  box-shadow: 0 12px 28px rgba(34, 24, 108, 0.36);
+  animation: toastPop 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.xp-toast svg {
+  color: var(--gold);
+}
+
+@keyframes toastPop {
+  0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+  14% { opacity: 1; transform: translateY(0) scale(1); }
+  82% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 15px;
+  border-radius: 3px;
+  z-index: 199;
+  pointer-events: none;
+  animation: confettiFall 1.75s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(102vh) rotate(680deg); opacity: 0; }
+}
+
+/* Profile Hero & Badges */
+.profile-banner {
+  background: linear-gradient(120deg, #221968, #4b38c9 60%, #1c6ec7);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(95px, 1fr));
+  align-items: center;
+  gap: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.profile-rank {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rank-emblem {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  flex: none;
+}
+
+.profile-stat {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 15px;
+  padding: 13px 14px;
+  text-align: center;
+}
+
+.profile-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.profile-stat span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 900px) {
+  .profile-banner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .profile-rank {
+    grid-column: 1 / -1;
+  }
+}
+
+.badge-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  opacity: 0.62;
+  filter: grayscale(0.65);
+}
+
+.badge-card.earned {
+  opacity: 1;
+  filter: none;
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--line));
+  background: linear-gradient(135deg, var(--gold-bg), var(--surface));
+  box-shadow: var(--shadow-sm);
+}
+
+.badge-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.badge-card.earned .badge-icon {
+  background: var(--gold);
+  color: #291d42;
+}
+
+.badge-card b {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.badge-card small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Interactive Labs */
+.lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .lab-layout { grid-template-columns: 1fr; }
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.lab-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.lab-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.lab-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.slider-control {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.slider-val {
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-math);
+  font-size: 1rem;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-step {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.slider-step:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--primary);
+}
+
+/* SVG Coordinate Chart */
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.props-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.prop-card {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.prop-card span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.prop-card b {
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+/* Algebra Tiles & Cancel Tokens */
+.tile-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  min-height: 230px;
+}
+
+.tile-cell {
+  border-radius: 12px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.tile-cell small {
+  font-size: 0.76rem;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+.factor-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  margin: 4px;
+  border-radius: 11px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.factor-chip:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.factor-chip.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.factor-chip.cancelled {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Games Hub & Arena */
+.game-banner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+
+.game-banner-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent, var(--primary));
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.match-col {
+  display: grid;
+  gap: 10px;
+}
+
+.match-card {
+  padding: 14px 16px;
+  min-height: 66px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.match-card:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.match-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.match-card.matched {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+  opacity: 0.72;
+}
+
+.match-card.shake {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.sprint-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.sprint-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.sprint-statement {
+  padding: 28px 20px;
+  text-align: center;
+  border-radius: 18px;
+  background: var(--surface-tint);
+  border: 1.5px solid color-mix(in srgb, var(--primary) 26%, var(--line));
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+/* Cosmic Scale Bar (Lab 1) */
+.scale-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 4px;
+}
+
+.scale-node {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-alt);
+  text-align: center;
+  min-width: 118px;
+}
+
+.scale-node.active {
+  border-color: var(--ch1);
+  background: var(--primary-soft);
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+/* Textbook Showcase Strip */
+.books-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.book-pill {
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.book-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.book-pill b {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.book-pill small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+
+/* ==========================================================================
+   Labs 2.0 — Enhanced STEM Workbench, Discovery Missions, Factor Blocks & Probes
+   ========================================================================== */
+.lab-hub-hero {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--accent, var(--primary));
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.lab-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lab-hub-top h1 {
+  font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+  margin: 8px 0 4px;
+}
+
+.lab-hub-top p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 62ch;
+}
+
+.lab-hub-progress {
+  min-width: 240px;
+  padding: 13px 16px;
+  border-radius: 15px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.lab-hub-prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  margin-bottom: 6px;
+}
+
+.lab-hub-prog-head span {
+  font-weight: 800;
+  color: var(--accent, var(--primary));
+}
+
+.lab-tabs-rich {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1080px) {
+  .lab-tabs-rich { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .lab-tabs-rich { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.lab-tab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+}
+
+.lab-tab-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, var(--primary));
+  box-shadow: var(--shadow-xs);
+}
+
+.lab-tab-card.active {
+  background: color-mix(in srgb, var(--accent, var(--primary)) 10%, var(--surface));
+  border-color: var(--accent, var(--primary));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent, var(--primary)) 18%, transparent);
+}
+
+.lab-tab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.lab-tab-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent, var(--primary)) 14%, var(--surface));
+  color: var(--accent, var(--primary));
+  display: grid;
+  place-items: center;
+}
+
+.lab-tab-card.active .lab-tab-ic {
+  background: var(--accent, var(--primary));
+  color: #fff;
+}
+
+.lab-tab-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.lab-tab-badge.all-done {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+  color: var(--good);
+}
+
+.lab-tab-card b {
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.lab-tab-card small {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+/* Discovery Missions Bar */
+.lab-missions-bar {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--accent, var(--primary)) 28%, var(--line));
+  box-shadow: var(--shadow-xs);
+}
+
+.lab-missions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.lab-missions-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.lab-missions-title svg {
+  color: var(--accent, var(--primary));
+}
+
+.mission-pill {
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent, var(--primary)) 14%, var(--surface));
+  color: var(--accent, var(--primary));
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lab-missions-head small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.lab-missions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .lab-missions-grid { grid-template-columns: 1fr; }
+}
+
+.mission-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.mission-card.done {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+}
+
+.mission-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  color: var(--gold-deep);
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.mission-card.done .mission-check {
+  background: var(--good);
+  border-color: var(--good);
+  color: #fff;
+}
+
+.mission-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mission-body b {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.mission-body small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.mission-xp {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--gold-bg);
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+
+.mission-card.done .mission-xp {
+  background: rgba(14, 148, 104, 0.14);
+  color: var(--good);
+}
+
+/* Lab Sub-navigation & Preset Chips */
+.lab-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.lab-mode-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+
+.lab-mode-btn:hover {
+  color: var(--ink);
+}
+
+.lab-mode-btn.active {
+  background: var(--surface);
+  color: var(--accent, var(--primary));
+  box-shadow: var(--shadow-xs);
+}
+
+.preset-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.preset-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.preset-chip {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-body);
+}
+
+.preset-chip:hover {
+  border-color: var(--accent, var(--primary));
+  color: var(--accent, var(--primary));
+  background: color-mix(in srgb, var(--accent, var(--primary)) 8%, var(--surface));
+}
+
+.preset-chip.active {
+  background: var(--accent, var(--primary));
+  border-color: var(--accent, var(--primary));
+  color: #fff;
+}
+
+/* Factor Blocks Visualizer (Lab 1) */
+.factor-visual {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  margin: 12px 0;
+  text-align: center;
+}
+
+.factor-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.f-block {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-family: var(--font-math);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--ch1);
+  box-shadow: 0 3px 8px rgba(91, 70, 232, 0.25);
+}
+
+.f-block.alt {
+  background: #0c9488;
+  box-shadow: 0 3px 8px rgba(12, 148, 136, 0.25);
+}
+
+.f-block.cancelled {
+  background: var(--line-strong);
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.f-block.inv {
+  background: #de5c2c;
+  box-shadow: 0 3px 8px rgba(222, 92, 44, 0.25);
+}
+
+.f-op {
+  font-weight: 800;
+  color: var(--muted);
+  font-size: 1.1rem;
+  padding: 0 4px;
+}
+
+.f-frac-line {
+  height: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+  margin: 8px auto;
+  max-width: 320px;
+}
+
+/* Interactive Chart Toolbar & Value Table (Lab 3 & 4) */
+.chart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+}
+
+.chart-svg.interactive {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.val-table-mini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.val-table-mini th,
+.val-table-mini td {
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.val-table-mini th {
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.val-table-mini td.hl {
+  background: color-mix(in srgb, var(--ch3) 14%, var(--surface));
+  color: var(--ch3);
+  font-weight: 800;
+}
+
+/* Variation Strip (Lab 4) */
+.var-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+
+.var-chip {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.var-chip.median {
+  background: var(--ch4);
+  border-color: var(--ch4);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(21, 138, 94, 0.3);
+}
+
+.var-chip.outlier {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+/* Zero-pair & Tile Controls (Lab 2) */
+.zp-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 82px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1.5px dashed var(--line-strong);
+  align-items: center;
+  justify-content: center;
+}
+
+.zp-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s;
+}
+
+.zp-tile:hover { transform: scale(1.07); }
+.zp-tile.px2 { width: 56px; height: 56px; background: #5b46e8; }
+.zp-tile.nx2 { width: 56px; height: 56px; background: #d94c3d; }
+.zp-tile.px  { width: 56px; height: 28px; background: #0c9488; }
+.zp-tile.nx  { width: 56px; height: 28px; background: #e06d53; }
+.zp-tile.p1  { width: 30px; height: 30px; background: #2b6de9; }
+.zp-tile.n1  { width: 30px; height: 30px; background: #c2410c; }
+
+/* Rational Domain Probe (Lab 6) */
+.probe-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.probe-box {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  text-align: center;
+}
+
+.probe-box.danger {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.probe-box.ok {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+}
+
+.probe-box small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.probe-box strong {
+  font-size: 1.15rem;
+}
+
+.factor-chip.neg-flip {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+[data-theme="dark"] .factor-chip.neg-flip {
+  background: rgba(217, 119, 6, 0.22);
+  color: #fcd34d;
+}

@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Algebra 7 Atlas — Native MathML Typography & Formula Containers
+   Powered by embedded Latin Modern Math (AlgebraMath) — 100% Offline
+   ========================================================================== */
+
+.math-inline,
+.math-display,
+math,
+math * {
+  font-family: var(--font-math);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  font-variant-numeric: normal;
+  text-transform: none;
+  font-synthesis: none;
+  direction: ltr;
+}
+
+.math-inline {
+  display: inline;
+  font-size: 1.15em;
+  line-height: 1.2;
+  color: var(--math-color, #16245c);
+}
+
+[data-theme="dark"] .math-inline {
+  color: var(--math-color, #d8deff);
+}
+
+.math-inline math {
+  font-size: 1em;
+  line-height: normal;
+  math-style: normal;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.math-inline.has-frac math {
+  margin-block: 0.15em;
+}
+
+.math-display {
+  display: block;
+  text-align: center;
+  font-size: 1.42rem;
+  line-height: 1.5;
+  padding: 14px 18px;
+  margin: 12px 0;
+  background: var(--surface-tint);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--primary)) 22%, var(--line));
+  border-radius: 15px;
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.math-display math {
+  display: inline-block;
+  math-style: normal;
+  font-size: 1em;
+}
+
+math mfrac {
+  math-style: normal;
+}
+
+/* Formula highlight / cancellation */
+.math-cancel {
+  position: relative;
+  color: var(--warn);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.math-hl {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Better line spacing inside paragraphs/steps containing fractions */
+p:has(mfrac),
+li:has(mfrac),
+.step-body:has(mfrac),
+.note-body:has(mfrac),
+.option-label:has(mfrac) {
+  line-height: 2.05;
+}
+
+.hero .math-inline,
+.hero math,
+.btn.primary .math-inline,
+.btn.primary math {
+  color: inherit;
+}
+
+/* Formula showcase cards */
+.formula-banner {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent, var(--primary)) 10%, var(--surface)), var(--surface-alt));
+  border: 1.5px solid color-mix(in srgb, var(--accent, var(--primary)) 24%, var(--line));
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin: 14px 0 18px;
+  text-align: center;
+}
+
+.formula-banner .math-display {
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 4px 0;
+  font-size: clamp(1.22rem, 2.2vw, 1.58rem);
+}
+
+.formula-banner-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent, var(--primary));
+  margin-bottom: 6px;
+}
+
+/* Live typed math answer preview */
+.answer-preview {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+  color: var(--primary);
+  font-size: 1.15rem;
+  text-align: center;
+  min-height: 40px;
+}
+
+.answer-preview.visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.answer-preview-tag {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Quick math keypad under text inputs */
+.math-keypad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.math-key {
+  min-width: 36px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-math);
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.math-key:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Fallback styling for very old browsers without native MathML layout */
+@supports not (math-style: normal) {
+  math, math mrow, math mi, math mn, math mo, math mtext, math msup, math msub {
+    display: inline-block;
+    text-indent: 0;
+    line-height: 1.15;
+  }
+  math msup > :last-child {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+  }
+  math msub > :last-child {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: sub;
+  }
+  math mfrac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    align-items: center;
+    text-align: center;
+    margin: 0.1em 0.14em;
+  }
+  math mfrac > :first-child {
+    border-bottom: 0.07em solid currentColor;
+    padding: 0 0.18em 0.08em;
+  }
+  math mfrac > :last-child {
+    padding: 0.08em 0.18em 0;
+  }
+  math msqrt {
+    display: inline-block;
+    border-top: 0.07em solid currentColor;
+    position: relative;
+    margin-left: 0.75em;
+    padding-left: 0.12em;
+  }
+  math msqrt::before {
+    content: "√";
+    position: absolute;
+    right: 98%;
+    top: -0.14em;
+  }
+}
+
+@media print {
+  math { break-inside: avoid; }
+  .math-inline, .math-display { color: #111 !important; }
+  .math-display { background: #f6f6f6 !important; border-color: #ccc !important; }
+}
