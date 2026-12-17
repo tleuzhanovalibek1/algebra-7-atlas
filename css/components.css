@@ -835,3 +835,305 @@ details.acc .acc-body {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* ==========================================================================
+   Zero-Typing Interactive Answer Formats (Tile Pick, Block Builder,
+   Fraction Slot Builder, Pair Matcher & Optional Manual Toggle)
+   ========================================================================== */
+.ia-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ia-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ia-manual-btn {
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.ia-manual-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ia-hint {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+/* 6-Tile Quick-Pick Board */
+.tile-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 540px) {
+  .tile-pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.tile-pick-btn {
+  min-height: 58px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.tile-pick-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tile-pick-btn.selected,
+.tile-pick-btn[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.tile-pick-btn.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.tile-pick-btn.wrong {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* Duolingo-Style Block Assembly Builder */
+.ia-assembly-box {
+  min-height: 76px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px dashed var(--line-strong);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ia-assembly-box.has-items {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+  background: var(--surface-tint);
+}
+
+.ia-placeholder {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ia-placed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ia-live-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 1.08rem;
+}
+
+.ia-live-line span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.ia-bank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.ia-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--line-strong);
+  transition: transform 0.12s, border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+
+.ia-chip:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ia-chip:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ia-chip.placed {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--primary-hover);
+}
+
+.ia-chip.used {
+  opacity: 0.32;
+  box-shadow: none;
+  border-style: dashed;
+}
+
+/* Visual Fraction Slot Builder */
+.ia-frac-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.ia-frac-slot {
+  min-width: 170px;
+  min-height: 50px;
+  padding: 8px 18px;
+  border-radius: 13px;
+  border: 2px dashed var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ia-frac-slot small {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.ia-frac-slot.active {
+  border-color: var(--primary);
+  border-style: solid;
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.ia-frac-slot.filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ia-frac-bar {
+  width: min(240px, 80%);
+  height: 3.5px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+/* Interactive Pair Matcher */
+.ia-pair-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ia-pair-slot {
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 2px dashed var(--line-strong);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.ia-pair-slot.active {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.ia-pair-slot.filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.ia-pair-lbl {
+  color: var(--muted);
+}
+
+.ia-pair-val small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

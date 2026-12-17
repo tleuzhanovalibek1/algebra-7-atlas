@@ -84,7 +84,8 @@
       ex,
       idx: 0,
       answers: [],
-      selected: null,
+      ia: {},
+      manualMode: false,
       secondsLeft: ex.timeMin * 60,
       finished: false
     };
@@ -157,7 +158,9 @@
         <h2 style="margin:24px 0 12px">Әр есептің толық талдауы</h2>
         ${ex.questions.map((q, i) => {
           const ans = run.answers[i] || { user: '—', ok: false };
-          const expectedDisplay = Array.isArray(q.answer) ? q.answer.join('; ') : String(q.answer);
+          const expectedDisplay = Array.isArray(q.answer)
+            ? q.answer.map((v) => global.Interactive.exprToTex(v)).join(';\\; ')
+            : (q.type === 'choice' ? String(q.answer) : global.Interactive.exprToTex(String(q.answer)));
           return `
             <details class="acc" ${ans.ok ? '' : 'open'}>
               <summary>
@@ -187,22 +190,26 @@
     const s = String(run.secondsLeft % 60).padStart(2, '0');
     const pct = Math.round((run.idx / total) * 100);
 
+    const seedStr = `${ex.id}-${run.idx}`;
+    const spec = global.Interactive.buildSpec(q, seedStr);
+    const useManual = q.type !== 'choice' && run.manualMode;
+
     let inputHTML = '';
-    if (q.type === 'choice') {
-      const opts = global.Eval.shuffledOptions(q, `${ex.id}-${run.idx}`);
+    if (!useManual) {
       inputHTML = `
-        <div class="options-grid">
-          ${opts.map((opt, k) => `
-            <button type="button" class="option-btn" data-ex-opt="${k}" aria-pressed="${run.selected === opt}">
-              <span class="option-letter">${'ABCD'[k]}</span>
-              <span class="option-label">${M(opt)}</span>
-            </button>
-          `).join('')}
+        <div class="ia-mode-row">
+          <span class="ia-mode-tag">✨ ${spec.badge}</span>
+          ${q.type !== 'choice' ? `<button type="button" class="ia-manual-btn" id="ex-toggle-manual">⌨️ Қолмен жазу</button>` : ''}
         </div>
+        ${global.Interactive.renderWidget(spec, run.ia, false, q)}
       `;
     } else if (q.type === 'pair') {
       const labels = q.labels || q.answer.map((_, i) => `${i + 1}-мән`);
       inputHTML = `
+        <div class="ia-mode-row">
+          <span class="ia-mode-tag">⌨️ Қолмен енгізу</span>
+          <button type="button" class="ia-manual-btn" id="ex-toggle-manual">✨ Интерактивті режимге қайту</button>
+        </div>
         <div class="input-fields">
           ${labels.map((lbl, i) => `
             <div class="field-group">
@@ -215,6 +222,10 @@
       `;
     } else {
       inputHTML = `
+        <div class="ia-mode-row">
+          <span class="ia-mode-tag">⌨️ Қолмен енгізу</span>
+          <button type="button" class="ia-manual-btn" id="ex-toggle-manual">✨ Интерактивті режимге қайту</button>
+        </div>
         <div class="input-fields">
           <div class="field-group">
             <label for="ex-inp-0">${q.type === 'expr' ? 'Өрнек жаз' : 'Сан жаз'}${q.unit ? ` (${q.unit})` : ''}</label>
@@ -258,11 +269,13 @@
       </div>
     `;
 
-    if (q.type === 'choice') {
-      const opts = global.Eval.shuffledOptions(q, `${ex.id}-${run.idx}`);
-      app.querySelectorAll('[data-ex-opt]').forEach((b) => {
-        b.onclick = () => { run.selected = opts[+b.dataset.exOpt]; renderExamRun(app); };
-      });
+    const exToggle = app.querySelector('#ex-toggle-manual');
+    if (exToggle) {
+      exToggle.onclick = () => { run.manualMode = !run.manualMode; renderExamRun(app); };
+    }
+
+    if (!useManual) {
+      global.Interactive.bindWidget(app, spec, run.ia, () => renderExamRun(app));
     } else {
       const inputs = app.querySelectorAll('.math-input');
       inputs.forEach((inp, idx) => {
@@ -278,30 +291,35 @@
 
     app.querySelector('#ex-form').onsubmit = (ev) => {
       ev.preventDefault();
-      let val;
-      if (q.type === 'choice') {
-        if (run.selected === null) {
-          app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">Нұсқалардың бірін таңда!</div></div>`;
+      let val, disp;
+      if (!useManual) {
+        const extracted = global.Interactive.extractAnswer(spec, run.ia);
+        if (!extracted.ready) {
+          app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">${extracted.msg}</div></div>`;
           return;
         }
-        val = run.selected;
+        val = extracted.value;
+        disp = extracted.display;
       } else if (q.type === 'pair') {
         val = Array.from(app.querySelectorAll('.math-input')).map((el) => el.value.trim());
         if (val.some((v) => !v)) {
           app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">Барлық өрістерді толтыр!</div></div>`;
           return;
         }
+        disp = val.join('; ');
       } else {
         val = (app.querySelector('#ex-inp-0')?.value || '').trim();
         if (!val) {
           app.querySelector('#ex-warn').innerHTML = `<div class="note warn"><div class="note-body">Жауабыңды енгіз!</div></div>`;
           return;
         }
+        disp = `$${global.Interactive.exprToTex(val)}$`;
       }
 
       const ok = global.Eval.checkAnswer(q, val);
-      run.answers.push({ user: Array.isArray(val) ? val.join('; ') : val, ok });
-      run.selected = null;
+      run.answers.push({ user: disp, ok });
+      run.ia = {};
+      run.manualMode = false;
       run.idx++;
       if (run.idx >= total) finishExam(app);
       else renderExamRun(app);

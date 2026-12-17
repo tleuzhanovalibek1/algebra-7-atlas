@@ -6,7 +6,10 @@
   global.Views = global.Views || {};
 
   let exState = { lessonId: null, exIdx: 0, stepCount: 1 };
-  let qState = { lessonId: null, qIdx: 0, selectedChoice: null, attempts: 0, feedback: null, showHint: false, showSol: false, locked: false };
+  function freshQState(lessonId, qIdx) {
+    return { lessonId, qIdx, ia: {}, manualMode: false, attempts: 0, feedback: null, showHint: false, showSol: false, locked: false };
+  }
+  let qState = freshQState(null, 0);
 
   function findLesson(lessonId) {
     for (const ch of global.ALGEBRA7.chapters) {
@@ -49,7 +52,7 @@
       const startQ = requestedQ !== null && requestedQ < lesson.exercises.length
         ? requestedQ
         : Math.max(0, lesson.exercises.findIndex((_, i) => !global.Store.isSolved(lesson.id, i)));
-      qState = { lessonId: lesson.id, qIdx: startQ, selectedChoice: null, attempts: 0, feedback: null, showHint: false, showSol: false, locked: false };
+      qState = freshQState(lesson.id, startQ);
     }
 
     app.innerHTML = `
@@ -235,27 +238,26 @@
     const alreadySolved = global.Store.isSolved(lesson.id, qState.qIdx);
     const levelLabel = q.level === 'A' ? 'A · Бастапқы (+10 XP)' : q.level === 'B' ? 'B · Орта (+15 XP)' : 'C · Күрделі / НЗМ (+20 XP)';
 
+    const seedStr = `${lesson.id}-${qState.qIdx}`;
+    const spec = global.Interactive.buildSpec(q, seedStr);
+    const useManual = q.type !== 'choice' && qState.manualMode;
+
     let answerUI = '';
-    if (q.type === 'choice') {
-      const opts = global.Eval.shuffledOptions(q, `${lesson.id}-${qState.qIdx}`);
+    if (!useManual) {
       answerUI = `
-        <div class="options-grid">
-          ${opts.map((opt, k) => {
-            let cls = 'option-btn';
-            if (qState.locked && opt === q.answer) cls += ' correct';
-            else if (qState.locked && qState.selectedChoice === opt && opt !== q.answer) cls += ' wrong';
-            return `
-              <button type="button" class="${cls}" data-q-opt="${k}" aria-pressed="${qState.selectedChoice === opt}" ${qState.locked ? 'disabled' : ''}>
-                <span class="option-letter">${'ABCD'[k]}</span>
-                <span class="option-label">${M(opt)}</span>
-              </button>
-            `;
-          }).join('')}
+        <div class="ia-mode-row">
+          <span class="ia-mode-tag">✨ ${spec.badge}</span>
+          ${q.type !== 'choice' && !qState.locked ? `<button type="button" class="ia-manual-btn" id="q-toggle-manual">⌨️ Қолмен жазу</button>` : ''}
         </div>
+        ${global.Interactive.renderWidget(spec, qState.ia, qState.locked, q)}
       `;
     } else if (q.type === 'pair') {
       const labels = q.labels || q.answer.map((_, i) => `${i + 1}-мән`);
       answerUI = `
+        <div class="ia-mode-row">
+          <span class="ia-mode-tag">⌨️ Қолмен енгізу</span>
+          ${!qState.locked ? `<button type="button" class="ia-manual-btn" id="q-toggle-manual">✨ Интерактивті режимге қайту</button>` : ''}
+        </div>
         <div class="input-fields">
           ${labels.map((lbl, i) => `
             <div class="field-group">
@@ -265,12 +267,17 @@
             </div>
           `).join('')}
         </div>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:4px">Ондық бөлшекті үтірмен (<code>0,5</code>) немесе жай бөлшекті <code>3/4</code> түрінде жазуға болады.</p>
       `;
     } else {
       const isExpr = q.type === 'expr';
-      const keys = isExpr ? ['x', 'y', 'a', 'b', 'm', 'n', '^', '(', ')', '/', '-', '+'] : ['-', '/', ',', '0', '1', '2', '5'];
+      const keys = isExpr
+        ? ['x', 'y', 'a', 'b', 'm', 'n', '^', '(', ')', '/', '-', '+']
+        : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '/', ','];
       answerUI = `
+        <div class="ia-mode-row">
+          <span class="ia-mode-tag">⌨️ Қолмен енгізу</span>
+          ${!qState.locked ? `<button type="button" class="ia-manual-btn" id="q-toggle-manual">✨ Интерактивті режимге қайту</button>` : ''}
+        </div>
         <div class="input-fields">
           <div class="field-group">
             <label for="q-inp-0">${isExpr ? 'Алгебралық өрнек жаз' : 'Сандық жауабың'}${q.unit ? ` (${q.unit})` : ''}</label>
@@ -385,18 +392,23 @@
       </div>
     `;
 
-    // Choice handlers
-    if (q.type === 'choice') {
-      const opts = global.Eval.shuffledOptions(q, `${lesson.id}-${qState.qIdx}`);
-      container.querySelectorAll('[data-q-opt]').forEach((btn) => {
-        btn.onclick = () => {
-          qState.selectedChoice = opts[+btn.dataset.qOpt];
-          qState.feedback = null;
-          renderPractice(container, app, ch, lesson);
-        };
+    // Interactive vs Manual input handlers
+    const toggleManual = container.querySelector('#q-toggle-manual');
+    if (toggleManual) {
+      toggleManual.onclick = () => {
+        qState.manualMode = !qState.manualMode;
+        qState.feedback = null;
+        renderPractice(container, app, ch, lesson);
+      };
+    }
+
+    if (!useManual) {
+      global.Interactive.bindWidget(container, spec, qState.ia, () => {
+        qState.feedback = null;
+        renderPractice(container, app, ch, lesson);
       });
     } else {
-      // Live MathML preview on input
+      // Live MathML preview on manual input
       const inputs = container.querySelectorAll('.math-input');
       inputs.forEach((inp, idx) => {
         const prevEl = container.querySelector(`#q-prev-${idx}`);
@@ -436,13 +448,14 @@
       if (qState.locked) return;
 
       let userVal;
-      if (q.type === 'choice') {
-        if (qState.selectedChoice === null) {
-          qState.feedback = { ok: false, text: 'Алдымен жауап нұсқаларының бірін таңда!' };
+      if (!useManual) {
+        const extracted = global.Interactive.extractAnswer(spec, qState.ia);
+        if (!extracted.ready) {
+          qState.feedback = { ok: false, text: extracted.msg };
           renderPractice(container, app, ch, lesson);
           return;
         }
-        userVal = qState.selectedChoice;
+        userVal = extracted.value;
       } else if (q.type === 'pair') {
         userVal = Array.from(container.querySelectorAll('.math-input')).map((el) => el.value.trim());
         if (userVal.some((v) => !v)) {
@@ -493,17 +506,17 @@
     if (sb) sb.onclick = () => { qState.showSol = true; renderPractice(container, app, ch, lesson); };
     const nb = container.querySelector('#q-next-btn');
     if (nb) nb.onclick = () => {
-      qState = { lessonId: lesson.id, qIdx: nextIdx, selectedChoice: null, attempts: 0, feedback: null, showHint: false, showSol: false, locked: false };
+      qState = freshQState(lesson.id, nextIdx);
       renderPractice(container, app, ch, lesson);
     };
     const rb = container.querySelector('#q-retry-btn');
     if (rb) rb.onclick = () => {
-      qState = { lessonId: lesson.id, qIdx: qState.qIdx, selectedChoice: null, attempts: 0, feedback: null, showHint: false, showSol: false, locked: false };
+      qState = freshQState(lesson.id, qState.qIdx);
       renderPractice(container, app, ch, lesson);
     };
     container.querySelectorAll('[data-q-jump]').forEach((b) => {
       b.onclick = () => {
-        qState = { lessonId: lesson.id, qIdx: +b.dataset.qJump, selectedChoice: null, attempts: 0, feedback: null, showHint: false, showSol: false, locked: false };
+        qState = freshQState(lesson.id, +b.dataset.qJump);
         renderPractice(container, app, ch, lesson);
       };
     });
